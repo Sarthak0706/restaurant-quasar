@@ -2,8 +2,25 @@
   <div class="q-pa-md">
     <HeaderPage />
 
+    <!-- Carousel instead of static images -->
+    <q-carousel
+      animated
+      v-model="slide"
+      navigation
+      infinite
+      height="500px"
+      class="q-mb-lg"
+      transition-prev="fade"
+    >
+      <q-carousel-slide :name="1" :img-src="require('@/assets/img2.jpg')" />
+      <q-carousel-slide :name="2" :img-src="require('@/assets/img3.jpg')" />
+      <q-carousel-slide :name="3" :img-src="require('@/assets/img4.jpg')" />
+      <q-carousel-slide :name="4" :img-src="require('@/assets/img5.jpg')" />
+      <q-carousel-slide :name="5" :img-src="require('@/assets/img6.jpg')" />
+    </q-carousel>
+
     <h1 class="text-h5 q-mb-lg text-center">
-      Welcome To Add Restaurant Page
+      Add Restaurant Details
     </h1>
 
     <form
@@ -54,7 +71,7 @@
         type="submit"
       />
 
-      <!-- Loader appears only when loading = true -->
+      <!-- Loader -->
       <div v-if="loading" class="text-center q-mt-md">
         <q-circular-progress
           indeterminate
@@ -80,21 +97,22 @@ export default {
   components: {
     HeaderPage,
     QBtn,
-    QCircularProgress
+    QCircularProgress,
   },
   data() {
-    return {
-      restaurant: {
-        name: '',
-        address: '',
-        contact: ''
-      },
-      loading: false
-    }
+     return {
+    slide: 1, // default active slide
+    restaurant: {
+      name: '',
+      address: '',
+      contact: ''
+    },
+    loading: false
+  }
   },
   methods: {
     async addrestaurant() {
-      this.loading = true // start loader
+      this.loading = true
       try {
         const result = await axios.post(
           'http://localhost:3000/restaurants',
@@ -140,5 +158,19 @@ export default {
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
+}
+
+.restaurant-banner {
+  margin-top: 10px;
+  height: 100px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  
+}
+
+.image-styling{
+  display: flex;
+  justify-content: space-evenly;
+  
 }
 </style>
